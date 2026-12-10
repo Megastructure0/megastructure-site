@@ -1291,6 +1291,21 @@
   .toc-open .toc-panel { transform: translateX(0); }
   .toc-open .toc-toggle { background: var(--fg); color: var(--bg); }
 
+  /* 按钮压在 IKB 封面上时改用封面自己的线条语言：透明底 + 纸白发丝线，
+     不再是一块白贴纸。面板展开时仍是上面的深色态（按钮浮在白色面板上）。 */
+  html.cover-overlay .toc:not(.toc-open) .toc-toggle {
+    background: transparent;
+    border: 1px solid rgba(var(--accent-on-rgb), .38);
+    color: rgba(var(--accent-on-rgb), .82);
+  }
+  html.cover-overlay .toc:not(.toc-open) .toc-toggle:hover {
+    background: rgba(var(--accent-on-rgb), .14);
+    border-color: rgba(var(--accent-on-rgb), .62);
+    color: var(--accent-on);
+  }
+  /* 跳转链接与按钮同在左上角；聚焦时按钮让位，避免压住它 */
+  body:has(.skip-link:focus) .toc-toggle { opacity: 0; pointer-events: none; }
+
   .toc-header {
     font-family: var(--font-mono);
     font-size: 13px; font-weight: 700;
@@ -2319,13 +2334,23 @@
 </script>
 
 <script>
-/* 封面全出血宽度：100vw 含滚动条，会让封面左右各偏半个滚动条宽，
-   所以用布局视口实际宽度覆盖 --bleed。 */
+/* 封面全出血宽度 + 目录按钮的封面态。
+   100vw 含滚动条，会让封面左右各偏半个滚动条宽，所以用布局视口实际宽度覆盖 --bleed；
+   按钮底边落在封面内时挂上 cover-overlay，让它换成封面的线条样式。 */
 (function () {
   var root = document.documentElement;
-  function setBleed() { root.style.setProperty('--bleed', root.clientWidth + 'px'); }
-  setBleed();
-  window.addEventListener('resize', setBleed, { passive: true });
+  var cover = document.querySelector('.hero-cover');
+  var TOC_BOTTOM = 64; // 目录按钮底边：top 24 + height 40
+  var raf = 0;
+  function sync() {
+    raf = 0;
+    root.style.setProperty('--bleed', root.clientWidth + 'px');
+    if (cover) root.classList.toggle('cover-overlay', cover.getBoundingClientRect().bottom > TOC_BOTTOM);
+  }
+  function schedule() { if (!raf) raf = requestAnimationFrame(sync); }
+  sync();
+  window.addEventListener('resize', schedule, { passive: true });
+  if (cover) window.addEventListener('scroll', schedule, { passive: true });
 })();
 </script>
 
