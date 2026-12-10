@@ -23,6 +23,9 @@
 <meta name="twitter:description" content="从硬件到应用的一张分层地图：六个核心领域、六个反复出现的概念，以及层与层之间唯一被允许的约定——接口。">
 <meta name="twitter:image" content="https://megastructure0.github.io/megastructure-site/assets/hero.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Megastructure · 计算机科学知识地图","url":"https://megastructure0.github.io/megastructure-site/","description":"从硬件到应用的一张分层地图：六个核心领域、六个反复出现的概念，以及层与层之间唯一被允许的约定——接口。","inLanguage":"zh-CN"}
+</script>
 <style>/* GZ:TOKENS:START · guizang-design v0.1.0 生成，不要手改；改设计请改 guizang-design 后运行 scripts/sync-skill.mjs */
 :root{
   --font-display:'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
@@ -1696,12 +1699,59 @@
   @media print { .section-header .section-number { display: inline-block !important; margin: 0 4mm 0 0 !important; } .section-header h2 { display: inline !important; } .section-header { margin-bottom: 3mm !important; } .figure-card { margin-top: 2mm !important; } }
   @media print { h3 + .figure-card img { max-height: 38mm !important; } .hc-group { padding: 2mm 0 !important; } .hc-group .hc-bar { height: 10px !important; } .hc-bars { gap: 3px !important; } .hc-legend { margin-bottom: 3mm !important; } .hc-title { margin-bottom: 3mm !important; } .hc-row { padding: 1mm 0 !important; } .hc-bar { height: 13px !important; } }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" data-gz-fonts="inter noto-sans-sc jetbrains-mono" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+SC:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap">
+<link rel="stylesheet" data-gz-fonts="inter noto-sans-sc jetbrains-mono" href="assets/fonts/fonts.css">
 <style>
+  .hero-cover > picture { display: contents; }
+
   .skip-link { position: absolute; left: var(--sp-6); top: var(--sp-6); z-index: 100; padding: var(--sp-3) var(--sp-5); background: var(--fg); color: var(--bg); font-family: var(--font-mono); font-size: var(--fs-meta); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; transform: translateY(-200%); transition: transform var(--dur-moderate-1) var(--ease-standard); }
   .skip-link:focus { transform: translateY(0); outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ── 站内搜索 ── */
+  .toc-panel .toc-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .search-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid var(--line); background: transparent; color: var(--fg-secondary); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: border-color .15s, color .15s; }
+  .search-btn:hover { border-color: var(--fg); color: var(--fg); }
+  .search-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .search-btn svg { width: 13px; height: 13px; }
+
+  html.search-open, html.search-open body { overflow: hidden; }
+  .search-overlay { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-start; justify-content: center; padding: 10vh var(--sp-6) var(--sp-6); background: rgba(var(--paper-rgb), .92); }
+  .search-overlay[hidden] { display: none; }
+  .search-dialog { width: 100%; max-width: 720px; background: var(--paper); border: 2px solid var(--fg); }
+  .search-bar { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-5) var(--sp-6); border-bottom: 1px solid var(--line); }
+  .search-bar svg { width: 18px; height: 18px; flex: none; color: var(--fg-tertiary); }
+  .search-input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--fg); font-family: var(--font-sans); font-size: 1.15rem; font-weight: 400; }
+  .search-input::placeholder { color: var(--fg-tertiary); }
+  .search-close { flex: none; padding: 4px 8px; border: 1px solid var(--line); background: transparent; color: var(--fg-tertiary); font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; cursor: pointer; }
+  .search-close:hover { border-color: var(--fg); color: var(--fg); }
+  .search-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .search-results { max-height: 52vh; overflow-y: auto; }
+  .sr-item { display: grid; grid-template-columns: 3em 1fr; gap: 0 var(--sp-4); padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--line-subtle, #e0e0e0); text-decoration: none; color: inherit; }
+  .sr-item:hover, .sr-item.sr-active { background: var(--paper-2, #f0f0ee); }
+  .sr-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .sr-num { font-family: var(--font-mono); font-size: var(--fs-meta); letter-spacing: .14em; color: var(--accent-ink, var(--accent)); padding-top: 2px; }
+  .sr-title { display: block; font-size: 1rem; font-weight: 600; color: var(--fg); }
+  .sr-snippet { display: block; margin-top: 4px; font-size: .875rem; line-height: 1.6; color: var(--fg-secondary); }
+  .sr-empty { padding: var(--sp-8) var(--sp-6); color: var(--fg-tertiary); font-size: .95rem; }
+  .search-results mark { background: var(--accent-soft); color: var(--fg); padding: 0 2px; }
+  .search-hint { padding: var(--sp-4) var(--sp-6); font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-tertiary); }
+
+  /* ── 页脚 ── */
+  .container > footer.site-footer { text-align: left; padding: var(--sp-10) 0 var(--sp-12); margin-top: var(--sp-9); border-top: 2px solid var(--fg); }
+  .sf-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: var(--sp-9); align-items: start; }
+  .sf-name { font-family: var(--font-sans); font-size: 1.5rem; font-weight: 200; letter-spacing: -.02em; color: var(--fg); }
+  .sf-tag { margin-top: var(--sp-3); font-size: .9rem; line-height: 1.7; color: var(--fg-secondary); max-width: 22em; }
+  .sf-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); }
+  .sf-head { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--fg-tertiary); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); }
+  .sf-link { display: block; padding: 7px 0; font-size: .9rem; color: var(--fg-secondary); text-decoration: none; }
+  .sf-link:hover { color: var(--accent-ink, var(--accent)); }
+  .sf-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sf-link .sf-n { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--fg-tertiary); margin-right: 8px; }
+  .sf-bottom { margin-top: var(--sp-9); padding-top: var(--sp-5); border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-tertiary); }
+  @media (max-width: 900px) {
+    .sf-top { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+    .sf-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-7); }
+  }
+  @media (max-width: 560px) { .sf-nav { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -1713,7 +1763,7 @@
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4h14M2 9h10M2 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
   </button>
   <div class="toc-panel" id="toc-panel">
-    <div class="toc-header">目录</div>
+    <div class="toc-header"><span>目录</span><button type="button" class="search-btn" id="search-open" aria-label="站内搜索" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14" stroke-linecap="round"/></svg>搜索</button></div>
     <a class="toc-item" href="#s-01"><span class="toc-num">01</span>六个核心领域</a>
 <a class="toc-item" href="#s-02"><span class="toc-num">02</span>六个反复出现的概念</a>
 <a class="toc-item" href="#s-03"><span class="toc-num">03</span>抽象与分层</a>
@@ -1748,7 +1798,7 @@
 
 <main id="main">
 <header class="hero hero-cover">
-  <img class="hero-bg" src="assets/hero.png" alt="" />
+  <picture><source type="image/webp" srcset="assets/hero.webp"><img class="hero-bg" src="assets/hero.png" alt="" /></picture>
   <div class="hero-overlay">
     <div class="hero-kicker">KNOWLEDGE MAP — 2026.12.09</div>
     <h1>Megastructure</h1>
@@ -1807,9 +1857,165 @@
 
 <div class="divider-dot">· · ·</div>
 
-<footer><p>Megastructure · 计算机科学知识地图 · Built with constrained HTML</p></footer>
+<footer class="site-footer">
+  <div class="sf-top">
+    <div class="sf-brand">
+      <div class="sf-name">Megastructure</div>
+      <div class="sf-tag">计算机科学知识地图：从硬件到应用的分层视图，以及层与层之间唯一被允许的约定——接口。</div>
+    </div>
+    <nav class="sf-nav" aria-label="页脚导航">
+      <div>
+        <div class="sf-head">地图</div>
+        <a class="sf-link" href="#s-01"><span class="sf-n">01</span>六个核心领域</a>
+        <a class="sf-link" href="#s-02"><span class="sf-n">02</span>六个反复出现的概念</a>
+        <a class="sf-link" href="#s-03"><span class="sf-n">03</span>抽象与分层</a>
+        <a class="sf-link" href="#s-04"><span class="sf-n">04</span>进程与线程</a>
+        <a class="sf-link" href="#s-05"><span class="sf-n">05</span>一条指令的五个阶段</a>
+        <a class="sf-link" href="#s-06"><span class="sf-n">06</span>演示文稿</a>
+        <a class="sf-link" href="#s-07"><span class="sf-n">07</span>怎么用这张地图</a>
+        <a class="sf-link" href="#s-08"><span class="sf-n">08</span>延伸阅读</a>
+      </div>
+      <div>
+        <div class="sf-head">演示文稿</div>
+        <a class="sf-link" href="#s-06">内嵌预览</a>
+        <a class="sf-link" href="deck/index.html" target="_blank" rel="noopener">全屏打开</a>
+        <a class="sf-link" href="deck/index.html" target="_blank" rel="noopener">演讲者模式（按 P）</a>
+      </div>
+      <div>
+        <div class="sf-head">联系</div>
+        <a class="sf-link" href="mailto:nortondimmortals@163.com">nortondimmortals@163.com</a>
+        <a class="sf-link" href="https://github.com/Megastructure0/megastructure-site" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </nav>
+  </div>
+  <div class="sf-bottom">© 2026 Megastructure · 计算机科学知识地图 · Built with constrained HTML</div>
+</footer>
 
 </div>
+
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-bar">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14" stroke-linecap="round"/></svg>
+      <input class="search-input" id="search-input" type="search" placeholder="搜索这 9 节内容…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button type="button" class="search-close" id="search-close">ESC</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint" id="search-hint"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var overlay = document.getElementById('search-overlay');
+  var input = document.getElementById('search-input');
+  var results = document.getElementById('search-results');
+  var hint = document.getElementById('search-hint');
+  var openBtn = document.getElementById('search-open');
+  var closeBtn = document.getElementById('search-close');
+  if (!overlay || !input || !results) return;
+
+  var index = [];
+  Array.prototype.forEach.call(document.querySelectorAll('main section.section[id]'), function (sec) {
+    var h2 = sec.querySelector('h2');
+    var numEl = sec.querySelector('.section-number');
+    index.push({
+      id: sec.id,
+      num: numEl ? numEl.textContent.trim() : (sec.id === 's-0' ? '00' : ''),
+      title: h2 ? h2.textContent.trim() : '引言',
+      text: sec.textContent.replace(/\s+/g, ' ').trim()
+    });
+  });
+
+  var current = [], active = -1;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function snippet(entry, q) {
+    var at = q ? entry.text.toLowerCase().indexOf(q) : -1;
+    if (at < 0) return esc(entry.text.slice(0, 110)) + '…';
+    var start = Math.max(0, at - 36);
+    var pre = entry.text.slice(start, at);
+    var hit = entry.text.substr(at, q.length);
+    var post = entry.text.slice(at + q.length, at + q.length + 72);
+    return (start > 0 ? '…' : '') + esc(pre) + '<mark>' + esc(hit) + '</mark>' + esc(post) + '…';
+  }
+
+  function paint() {
+    Array.prototype.forEach.call(results.querySelectorAll('.sr-item'), function (el, i) {
+      el.classList.toggle('sr-active', i === active);
+    });
+  }
+
+  function render(q) {
+    var ql = q.trim().toLowerCase();
+    current = ql
+      ? index.filter(function (e) { return e.title.toLowerCase().indexOf(ql) >= 0 || e.text.toLowerCase().indexOf(ql) >= 0; })
+      : index.slice();
+    active = current.length ? 0 : -1;
+    if (!current.length) {
+      results.innerHTML = '<div class="sr-empty">没有匹配「' + esc(q.trim()) + '」的内容</div>';
+      hint.textContent = 'Esc 关闭';
+      return;
+    }
+    results.innerHTML = current.map(function (e) {
+      return '<a class="sr-item" href="#' + e.id + '">' +
+        '<span class="sr-num">' + esc(e.num) + '</span>' +
+        '<span class="sr-body"><span class="sr-title">' + esc(e.title) + '</span>' +
+        '<span class="sr-snippet">' + snippet(e, ql) + '</span></span></a>';
+    }).join('');
+    paint();
+    hint.textContent = current.length + ' 个结果 · ↑↓ 选择 · Enter 跳转 · Esc 关闭';
+  }
+
+  function open() {
+    overlay.hidden = false;
+    document.documentElement.classList.add('search-open');
+    input.value = '';
+    render('');
+    input.focus();
+  }
+
+  function close(restoreFocus) {
+    overlay.hidden = true;
+    document.documentElement.classList.remove('search-open');
+    if (restoreFocus !== false && openBtn) openBtn.focus();
+  }
+
+  if (openBtn) openBtn.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', function () { close(true); });
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(true); });
+  input.addEventListener('input', function () { render(input.value); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.hidden) { close(true); return; }
+    var ae = document.activeElement;
+    var typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+    if (e.key === '/' && overlay.hidden && !typing) { e.preventDefault(); open(); return; }
+    if (overlay.hidden) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (current.length) { active = (active + 1) % current.length; paint(); }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (current.length) { active = (active - 1 + current.length) % current.length; paint(); }
+    } else if (e.key === 'Enter' && active >= 0 && current[active]) {
+      e.preventDefault();
+      location.hash = '#' + current[active].id;
+      close(false);
+    }
+  });
+
+  results.addEventListener('click', function (e) {
+    if (e.target.closest('.sr-item')) close(false);
+  });
+})();
+</script>
+
 <script>
 (function(){
   const toggle = document.getElementById('toc-toggle');
@@ -1855,7 +2061,7 @@
     <div class="hf-swatches"><button type="button" class="hf-swatch" data-theme-id="brand" data-scheme="light" style="background:linear-gradient(135deg,#fafaf8 0 50%,#00b386 50% 100%)" title="品牌色 Brand" aria-label="品牌色"></button><button type="button" class="hf-swatch active" data-theme-id="ikb" data-scheme="light" style="background:linear-gradient(135deg,#fafaf8 0 50%,#002FA7 50% 100%)" title="克莱因蓝 IKB" aria-label="克莱因蓝"></button><button type="button" class="hf-swatch" data-theme-id="lemon" data-scheme="light" style="background:linear-gradient(135deg,#fafaf8 0 50%,#FFD500 50% 100%)" title="柠檬黄 Lemon" aria-label="柠檬黄"></button><button type="button" class="hf-swatch" data-theme-id="lemon-green" data-scheme="light" style="background:linear-gradient(135deg,#fafaf8 0 50%,#C5E803 50% 100%)" title="柠檬绿 Lemon Green" aria-label="柠檬绿"></button><button type="button" class="hf-swatch" data-theme-id="safety-orange" data-scheme="light" style="background:linear-gradient(135deg,#fafaf8 0 50%,#FF6B35 50% 100%)" title="安全橙 Safety Orange" aria-label="安全橙"></button></div>
     <div class="hf-dropdown-divider"></div>
     <div class="hf-dropdown-label">字体</div>
-    <div class="hf-font-options"><button type="button" class="hf-font-option active" data-vars="--font-sans --font-display" data-family="'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" data-href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap"><span class="font-preview" style="font-family:'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">黑体 Aa</span><span class="font-name">Inter</span></button><button type="button" class="hf-font-option" data-vars="--font-sans --font-display" data-family="'DM Sans','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" data-href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..1000&amp;display=swap"><span class="font-preview" style="font-family:'DM Sans','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">黑体 Aa</span><span class="font-name">DM Sans</span></button><button type="button" class="hf-font-option" data-vars="--font-sans --font-display" data-family="'Space Grotesk','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" data-href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap"><span class="font-preview" style="font-family:'Space Grotesk','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">黑体 Aa</span><span class="font-name">Space Grotesk</span></button></div>
+    <div class="hf-font-options"><button type="button" class="hf-font-option active" data-vars="--font-sans --font-display" data-family="'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" data-href=""><span class="font-preview" style="font-family:'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">黑体 Aa</span><span class="font-name">Inter</span></button><button type="button" class="hf-font-option" data-vars="--font-sans --font-display" data-family="'DM Sans','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" data-href="assets/fonts/fonts-dm-sans.css"><span class="font-preview" style="font-family:'DM Sans','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">黑体 Aa</span><span class="font-name">DM Sans</span></button><button type="button" class="hf-font-option" data-vars="--font-sans --font-display" data-family="'Space Grotesk','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" data-href="assets/fonts/fonts-space-grotesk.css"><span class="font-preview" style="font-family:'Space Grotesk','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">黑体 Aa</span><span class="font-name">Space Grotesk</span></button></div>
   </div>
 </div>
 <script>(function () {
