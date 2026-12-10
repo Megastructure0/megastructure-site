@@ -7,7 +7,7 @@
 ## 结构
 
 ```
-index.html              个人网站，单页，IKB 封面第一屏 + 9 节内容 + 目录 + 站内搜索
+index.html              个人网站，单页，IKB 封面第一屏 + 15 节内容 + 目录 + 站内搜索
 404.html                自定义 404
 sitemap.xml             站点地图
 robots.txt              爬虫声明
