@@ -1,0 +1,36 @@
+# Megastructure · 计算机科学知识地图
+
+归藏（Swiss International Style）风格的个人网站与演示文稿。单一入口，没有散落的子页面。
+
+**在线**：<https://megastructure0.github.io/megastructure-site/>
+
+## 结构
+
+```
+index.html              个人网站，单页，9 节内容 + 目录
+404.html                自定义 404
+assets/hero.png         主视觉（1792×1024）
+assets/favicon.svg      站点图标
+deck/index.html         9 页演示文稿（内嵌在网站第 06 节）
+deck/assets/motion.min.js  离线动画兜底
+```
+
+## 设计约束
+
+| 项 | 值 |
+|---|---|
+| 强调色 | IKB `#002FA7`，全站唯一 |
+| 纸白 / 墨色 | `#fafaf8` / `#0a0a0a` |
+| 字体 | Inter + Noto Sans SC + JetBrains Mono，全站无衬线 |
+| 形状 | 无圆角、无阴影、无渐变；1px 发丝线 + 2px 章节线 |
+| 版式 | 顶部标题一律左对齐；章节为居中阅读栏 + 等宽侧栏的三列网格 |
+
+## 演示文稿
+
+9 页，版式全部取自锁定表：`SWISS-COVER-ASCII / S03 / S04 / S09 / S05 / S16 / S08 / S11 / SWISS-CLOSING-ASCII`。
+
+方向键翻页，按 `P` 进入演讲者模式，每页带备注。
+
+## 部署
+
+GitHub Pages，来源为 `main` 分支根目录。`.nojekyll` 关闭 Jekyll 处理，仓库内容原样发布。

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 · Megastructure</title>
+<meta name="description" content="这个地址上没有页面。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#002FA7">
+<link rel="icon" type="image/svg+xml" href="/megastructure-site/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+SC:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap">
+<style>
+:root{
+  --paper:#fafaf8; --ink:#0a0a0a; --muted:#737373; --line:#d4d4d2; --accent:#002FA7;
+  --sans:'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Noto Sans SC',ui-monospace,'SF Mono',Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 48px}
+.chrome{display:flex;justify-content:space-between;gap:24px;padding:14px 18px;background:#f0f0ee;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chrome b{color:var(--accent);font-weight:500}
+.chrome .sep{display:inline-block;width:24px;height:1px;background:var(--line);vertical-align:middle;margin:0 10px}
+.rule{height:2px;background:var(--ink);margin-top:24px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:20px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.meta span+span::before{content:"·";margin:0 12px;color:var(--line)}
+main{padding:96px 0 120px;border-top:2px solid var(--ink);margin-top:56px}
+.code{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{margin:20px 0 0;font-weight:200;font-size:min(22vw,20vh);line-height:.9;letter-spacing:-.04em}
+p{margin:28px 0 0;max-width:34em;font-size:17px;line-height:1.7;color:#252524}
+a{display:inline-block;margin-top:40px;padding:12px 0;border-top:1px solid var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+a:hover{color:var(--ink)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+footer{padding:64px 0 96px;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:640px){.wrap{padding:0 24px}.chrome{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="chrome">
+    <div><b>ERROR</b><span class="sep"></span>404</div>
+    <div>Megastructure<span class="sep"></span>2026.12.09</div>
+  </div>
+  <div class="rule"></div>
+  <div class="meta"><span>status 404</span><span>not found</span></div>
+
+  <main>
+    <div class="code">Error 404</div>
+    <h1>404</h1>
+    <p>这个地址上没有页面。要么链接写错了，要么页面已经搬走。地图本身还在，从首页进去就能找到全部九节内容和演示文稿。</p>
+    <a href="/megastructure-site/">返回首页</a>
+  </main>
+
+  <footer>Megastructure · 计算机科学知识地图</footer>
+</div>
+</body>
+</html>

@@ -4,6 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Megastructure · 计算机科学知识地图</title>
+<meta name="description" content="从硬件到应用的一张分层地图：六个核心领域、六个反复出现的概念，以及层与层之间唯一被允许的约定——接口。">
+<link rel="canonical" href="https://megastructure0.github.io/megastructure-site/">
+<meta name="theme-color" content="#002FA7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Megastructure">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Megastructure · 计算机科学知识地图">
+<meta property="og:description" content="从硬件到应用的一张分层地图：六个核心领域、六个反复出现的概念，以及层与层之间唯一被允许的约定——接口。">
+<meta property="og:url" content="https://megastructure0.github.io/megastructure-site/">
+<meta property="og:image" content="https://megastructure0.github.io/megastructure-site/assets/hero.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1792">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="混凝土楼梯间仰视视角的粗野主义建筑照片">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Megastructure · 计算机科学知识地图">
+<meta name="twitter:description" content="从硬件到应用的一张分层地图：六个核心领域、六个反复出现的概念，以及层与层之间唯一被允许的约定——接口。">
+<meta name="twitter:image" content="https://megastructure0.github.io/megastructure-site/assets/hero.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <style>/* GZ:TOKENS:START · guizang-design v0.1.0 生成，不要手改；改设计请改 guizang-design 后运行 scripts/sync-skill.mjs */
 :root{
   --font-display:'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
@@ -1680,12 +1699,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" data-gz-fonts="inter noto-sans-sc jetbrains-mono" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+SC:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap">
+<style>
+  .skip-link { position: absolute; left: var(--sp-6); top: var(--sp-6); z-index: 100; padding: var(--sp-3) var(--sp-5); background: var(--fg); color: var(--bg); font-family: var(--font-mono); font-size: var(--fs-meta); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; transform: translateY(-200%); transition: transform var(--dur-moderate-1) var(--ease-standard); }
+  .skip-link:focus { transform: translateY(0); outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
 </head>
 <body>
 
+<a class="skip-link" href="#main">跳到正文</a>
 <div class="toc-scrim" id="toc-scrim"></div>
-<nav class="toc" id="toc">
-  <button class="toc-toggle" id="toc-toggle" aria-label="Toggle table of contents">
+<nav class="toc" id="toc" aria-label="目录">
+  <button class="toc-toggle" id="toc-toggle" aria-label="打开或关闭目录" aria-controls="toc-panel" aria-expanded="false">
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4h14M2 9h10M2 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
   </button>
   <div class="toc-panel" id="toc-panel">
@@ -1722,6 +1746,7 @@
   <div class="doc-chrome-tags"><span class="chrome-tag">计算机科学</span><span class="chrome-tag">分层</span><span class="chrome-tag">抽象</span></div>
 </div>
 
+<main id="main">
 <header class="hero hero-cover">
   <img class="hero-bg" src="assets/hero.png" alt="" />
   <div class="hero-overlay">
@@ -1777,6 +1802,8 @@
 <section class="section refs" id="s-07"><div class="section-header"><div class="section-number">07</div><h2>怎么用这张地图</h2></div><ul class="checklist"><li>遇到陌生技术，先判断它属于哪一层，再去找那一层的概念</li><li>排查问题时，从出问题的那一层往下看，不要停在最上面</li><li>学新领域时，先建立分层视图，再补细节</li></ul></section>
 
 <section class="section refs" id="s-08"><div class="section-header"><div class="section-number">08</div><h2>延伸阅读</h2></div><ul><li>Abelson, H. &amp; Sussman, G. J. <em lang="en">Structure and Interpretation of Computer Programs</em>. MIT Press, 1985</li><li>Patterson, D. A. &amp; Hennessy, J. L. <em lang="en">Computer Organization and Design</em>. Morgan Kaufmann</li><li>Arpaci-Dusseau, R. H. &amp; Arpaci-Dusseau, A. C. <em lang="en">Operating Systems: Three Easy Pieces</em>. <a class="url" href="https://pages.cs.wisc.edu/~remzi/OSTEP/" title="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener">pages.cs.wisc.edu/~remzi/OSTEP</a></li><li>Silberschatz, A., Galvin, P. B. &amp; Gagne, G. <em lang="en">Operating System Concepts</em>. Wiley</li><li>Tanenbaum, A. S. <em lang="en">Modern Operating Systems</em>. Pearson</li><li>Hennessy, J. L. &amp; Patterson, D. A. <em lang="en">Computer Architecture: A Quantitative Approach</em>. Morgan Kaufmann</li></ul></section>
+
+</main>
 
 <div class="divider-dot">· · ·</div>
 
