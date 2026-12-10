@@ -7,12 +7,11 @@
 ## 结构
 
 ```
-index.html              个人网站，单页，9 节内容 + 目录 + 站内搜索
+index.html              个人网站，单页，IKB 封面第一屏 + 9 节内容 + 目录 + 站内搜索
 404.html                自定义 404
 sitemap.xml             站点地图
 robots.txt              爬虫声明
-assets/hero.webp        主视觉（1792×1024，页面实际加载）
-assets/hero.png         主视觉 PNG 回退，兼作 og:image
+assets/hero.png         仅用于 og:image / twitter:image 的分享图
 assets/favicon.svg      站点图标
 assets/fonts/           自托管字体：fonts.css（Inter / Noto Sans SC / JetBrains Mono）
                         + 字体切换用的 fonts-dm-sans.css、fonts-space-grotesk.css
