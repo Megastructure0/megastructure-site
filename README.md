@@ -12,7 +12,6 @@ index.html              个人网站，单页，IKB 封面第一屏 + 15 节内�
 sitemap.xml             站点地图
 robots.txt              爬虫声明
 assets/og-image.jpg     分享图 1200×630（og:image / twitter:image）
-assets/hero.png         原始主视觉，已不被页面引用，留作再裁切来源
 assets/favicon.svg      站点图标
 assets/fonts/           自托管字体：fonts.css（Inter / Noto Sans SC / JetBrains Mono）
                         + 字体切换用的 fonts-dm-sans.css、fonts-space-grotesk.css
