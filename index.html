@@ -13,15 +13,15 @@
 <meta property="og:title" content="Megastructure · 计算机科学知识地图">
 <meta property="og:description" content="从硬件到应用的一张分层地图：六个核心领域、六个反复出现的概念，以及层与层之间唯一被允许的约定——接口。">
 <meta property="og:url" content="https://megastructure0.github.io/megastructure-site/">
-<meta property="og:image" content="https://megastructure0.github.io/megastructure-site/assets/hero.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1792">
-<meta property="og:image:height" content="1024">
+<meta property="og:image" content="https://megastructure0.github.io/megastructure-site/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="混凝土楼梯间仰视视角的粗野主义建筑照片">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Megastructure · 计算机科学知识地图">
 <meta name="twitter:description" content="从硬件到应用的一张分层地图：六个核心领域、六个反复出现的概念，以及层与层之间唯一被允许的约定——接口。">
-<meta name="twitter:image" content="https://megastructure0.github.io/megastructure-site/assets/hero.png">
+<meta name="twitter:image" content="https://megastructure0.github.io/megastructure-site/assets/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Megastructure · 计算机科学知识地图","url":"https://megastructure0.github.io/megastructure-site/","description":"从硬件到应用的一张分层地图：六个核心领域、六个反复出现的概念，以及层与层之间唯一被允许的约定——接口。","inLanguage":"zh-CN"}
@@ -1306,6 +1306,24 @@
   /* 跳转链接与按钮同在左上角；聚焦时按钮让位，避免压住它 */
   body:has(.skip-link:focus) .toc-toggle { opacity: 0; pointer-events: none; }
 
+  /* 主题切换按钮同一套线条语言：压在封面上是一根发丝线，滚过封面后回到实心墨块。
+     菜单展开时按钮转填充态，与它上方那块深色面板连成一体。 */
+  html.cover-overlay .hf-fab:not(:has(.hf-dropdown.open)) .hf-fab-btn {
+    background: transparent;
+    border: 1px solid rgba(var(--accent-on-rgb), .38);
+    color: rgba(var(--accent-on-rgb), .82);
+  }
+  html.cover-overlay .hf-fab:not(:has(.hf-dropdown.open)) .hf-fab-btn:hover {
+    background: rgba(var(--accent-on-rgb), .14);
+    border-color: rgba(var(--accent-on-rgb), .62);
+    color: var(--accent-on);
+    opacity: 1;
+  }
+
+  /* 目录与主题控件、正文链接此前没有可见焦点环；:where 保持零权重，不覆盖上面的定向规则 */
+  :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  html.cover-overlay :is(.toc-toggle, .hf-fab-btn):focus-visible { outline-color: var(--accent-on); }
+
   .toc-header {
     font-family: var(--font-mono);
     font-size: 13px; font-weight: 700;
@@ -1472,8 +1490,7 @@
     background: var(--fg, #0a0a0a);
     color: var(--bg, #fafaf8);
     border: none; border-radius: 0; cursor: pointer;
-    transition: opacity 0.15s;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: opacity 0.15s, background 0.15s, color 0.15s, border-color 0.15s;
   }
   .hf-fab-btn:hover { opacity: 0.85; }
   .hf-fab-btn svg { width: 20px; height: 20px; }
@@ -1485,7 +1502,7 @@
     color: var(--bg, #fafaf8);
     min-width: 220px;
     padding: 8px 0;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    border: 1px solid rgba(var(--paper-rgb), .22);
     opacity: 0;
     pointer-events: none;
     transform: translateY(4px);
@@ -1992,7 +2009,7 @@
 <p>同一份材料，被动读完和主动跑过一遍的留存差别巨大。一个可执行的循环是四步：先预测输出，再运行，再解释差异，最后把结论写进自己的笔记。解释不了的那一步，就是下一次要读的内容。</p>
 <ul class="checklist"><li>每读一节，写下一条「能被别人问倒」的问题</li><li>凡是能跑的东西就跑到崩溃一次，看它怎么失败</li><li>把「我以为」换成「我验证过」：留一份可复现的记录</li><li>三个月后回来看旧笔记，看不懂的地方就是需要重学</li></ul></section>
 <section class="section" id="s-13"><div class="section-header"><div class="section-number">13</div><h2>演示文稿</h2></div><p>把这张地图压成 9 页：定义、六个领域、抽象、三层结构、六个概念、进程与线程、指令五阶段、三条结论。</p>
-<div class="media-embed" style="grid-column:1/4"><iframe src="deck/index.html" title="Megastructure · 计算机科学知识地图 演示文稿" allow="fullscreen"></iframe></div>
+<div class="media-embed" style="grid-column:1/4"><iframe src="deck/index.html" loading="lazy" title="Megastructure · 计算机科学知识地图 演示文稿" allow="fullscreen"></iframe></div>
 <p>点击画面后可用方向键翻页，按 <code>P</code> 打开演讲者模式。<a class="url" href="deck/index.html" target="_blank" rel="noopener">全屏打开演示文稿</a></p></section>
 
 <section class="section refs" id="s-14"><div class="section-header"><div class="section-number">14</div><h2>怎么用这张地图</h2></div><ul class="checklist"><li>遇到陌生技术，先判断它属于哪一层，再去找那一层的概念</li><li>排查问题时，从出问题的那一层往下看，不要停在最上面</li><li>学新领域时，先建立分层视图，再补细节</li></ul></section>

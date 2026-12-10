@@ -11,15 +11,17 @@ index.html              个人网站，单页，IKB 封面第一屏 + 15 节内�
 404.html                自定义 404
 sitemap.xml             站点地图
 robots.txt              爬虫声明
-assets/hero.png         仅用于 og:image / twitter:image 的分享图
+assets/og-image.jpg     分享图 1200×630（og:image / twitter:image）
+assets/hero.png         原始主视觉，已不被页面引用，留作再裁切来源
 assets/favicon.svg      站点图标
 assets/fonts/           自托管字体：fonts.css（Inter / Noto Sans SC / JetBrains Mono）
                         + 字体切换用的 fonts-dm-sans.css、fonts-space-grotesk.css
-deck/index.html         9 页演示文稿（内嵌在网站第 06 节）
+deck/index.html         9 页演示文稿（内嵌在网站第 13 节，滚动接近时才加载）
 deck/assets/motion.min.js  离线动画兜底
 ```
 
 全站无外部请求：字体自托管，图标为内联 SVG，不依赖任何 CDN。
+内嵌演示文稿用 `loading="lazy"` 延迟加载，首屏因此少拉约 1.2 MB。
 
 ## 设计约束
 
